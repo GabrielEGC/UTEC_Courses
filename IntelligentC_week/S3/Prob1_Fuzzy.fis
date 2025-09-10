@@ -1,0 +1,55 @@
+[System]
+Name='Prob1_Fuzzy'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=2
+NumRules=9
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='eP'
+Range=[-3.14159265358979 3.14159265358979]
+NumMFs=3
+MF1='en':'trimf',[-3.14159265358979 -3.14159265358979 0]
+MF2='ez':'trimf',[-0.1 0 0.1]
+MF3='ep':'trimf',[0 3.14159265358979 3.14159265358979]
+
+[Input2]
+Name='d'
+Range=[0 1]
+NumMFs=3
+MF1='d0':'trimf',[0 0 0.2]
+MF2='dm':'trimf',[0.1 0.4 0.85]
+MF3='da':'trimf',[0.6 1 1]
+
+[Output1]
+Name='u1'
+Range=[0 3]
+NumMFs=3
+MF1='v0':'trimf',[0 0 0.4]
+MF2='vm':'trimf',[0.3 1.2 2.1]
+MF3='va':'trimf',[1.9 3 4.25]
+
+[Output2]
+Name='u2'
+Range=[-10 10]
+NumMFs=3
+MF1='wn':'trimf',[-10 -10 -2]
+MF2='wz':'trimf',[-3 0 3]
+MF3='wp':'trimf',[2 10 10]
+
+[Rules]
+1 1, 1 1 (1) : 1
+2 1, 1 2 (1) : 1
+3 1, 1 3 (1) : 1
+1 2, 2 1 (1) : 1
+2 2, 2 2 (1) : 1
+3 2, 2 3 (1) : 1
+1 3, 2 1 (1) : 1
+2 3, 3 2 (1) : 1
+3 3, 2 3 (1) : 1

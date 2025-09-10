@@ -1,0 +1,47 @@
+[System]
+Name='PDFuzzy'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=9
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='e'
+Range=[-2 2]
+NumMFs=3
+MF1='en':'trapmf',[-2 -2 -1 0]
+MF2='ez':'trimf',[-0.2 0 0.2]
+MF3='ep':'trapmf',[0 1 2 2]
+
+[Input2]
+Name='de'
+Range=[-5 5]
+NumMFs=3
+MF1='den':'trimf',[-5 -5 0]
+MF2='dez':'trimf',[-0.2 0 0.2]
+MF3='dep':'trimf',[0 5 5]
+
+[Output1]
+Name='u'
+Range=[-0.2 0.2]
+NumMFs=3
+MF1='un':'trapmf',[-0.2 -0.2 -0.15 -0.1]
+MF2='uz':'trimf',[-0.12 0 0.12]
+MF3='up':'trapmf',[0.1 0.15 0.2 0.2]
+
+[Rules]
+1 1, 1 (1) : 1
+2 1, 1 (1) : 1
+3 1, 2 (1) : 1
+1 2, 1 (1) : 1
+2 2, 2 (1) : 1
+3 2, 3 (1) : 1
+1 3, 2 (1) : 1
+2 3, 3 (1) : 1
+3 3, 3 (1) : 1
